@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Build, Cards, Label, Match, Order } from './components/Games'
 import { Learn } from './components/Learn'
 import { FromMemory } from './components/Recall'
+import { ApiKey } from './components/ApiKey'
 import { Icon, Plate } from './components/Plates'
 import { Questions } from './components/Questions'
 import { TeachBack } from './components/TeachBack'
@@ -157,6 +158,7 @@ export default function App() {
             <button className="go" onClick={exportIt}>Export progress</button>
             <button className="plain" onClick={() => file.current?.click()}>Import progress</button>
             <input ref={file} type="file" accept="application/json" hidden onChange={(e) => importIt(e.target.files?.[0])} />
+            <ApiKey />
           </>
         )}
       </main>
