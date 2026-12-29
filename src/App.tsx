@@ -89,7 +89,7 @@ export default function App() {
       <header>
         {view.at === 'chunk' || view.at === 'node' ? (
           <button className="back" onClick={() => setView(view.at === 'chunk' ? { at: 'node', id: nodeOf(view.id).id } : { at: 'path' })}>‹ Back</button>
-        ) : <b>Bio Path</b>}
+        ) : <b>BioLingo</b>}
         <span className="xp">{progress.xp} XP</span>
       </header>
 

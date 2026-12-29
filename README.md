@@ -1,4 +1,4 @@
-# Bio Path
+# BioLingo
 
 A small biology study app: short lessons, drawings to tap, and games, in course order.
 It installs to a phone's home screen and works offline.
