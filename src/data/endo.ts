@@ -56,7 +56,7 @@ export const endo = makeNode({
           title: 'Four clues',
           text: 'Mitochondria and chloroplasts are semi-autonomous. 1: they reproduce by fission, like bacteria. 2: they have their own DNA in small circular chromosomes. 3: they have bacteria-like ribosomes and make a few of their own proteins. 4: many of their molecules resemble bacteria more than eukaryotes.',
           diagram: 'mito',
-          example: 'Your hook, DDRB: Divide, DNA, Ribosomes, Bacteria-like.',
+          example: 'Your hook, DDRB: Divide, DNA, Ribosomes, Bacteria-like. They also have a double membrane: a clue they came from bacteria, though not one of the semi-autonomous reasons.',
         },
         {
           title: 'Why only “semi”',
@@ -130,6 +130,7 @@ export const endo = makeNode({
   ],
   quiz: [
     ['Which are semi-autonomous organelles?', 'Mitochondria and chloroplasts', ['ER and Golgi apparatus', 'Nucleus and ribosomes'], 'They have their own DNA.'],
+    ['Which clue points to a bacterial past but is not a reason for “semi-autonomous”?', 'A double membrane', ['Their own circular DNA', 'Dividing on their own'], 'The outer layer fits a cell that was swallowed.'],
     ['What kind of chromosomes do mitochondria have?', 'Small circular ones', ['Long linear ones', 'None'], 'Like bacteria.'],
     ['Why do plant cells have both organelles?', 'They make sugar and also need to break it down for ATP', ['Plants swallow food', 'Chloroplasts make the ATP for animals'], 'Making food and using it are two jobs.'],
     ['Which is evidence for the endosymbiont theory?', 'Modern Rickettsia living only inside cells', ['The nucleus has linear DNA', 'Animals eat food'], 'It shows such a partnership is possible.'],

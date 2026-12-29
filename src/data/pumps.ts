@@ -148,6 +148,8 @@ export const pumps = makeNode({
   quiz: [
     ['Which describes a transmembrane protein that acts as a channel protein?', 'It spans the membrane and forms a tunnel', ['It floats in the cytoplasm', 'It sits only on the surface'], 'A channel protein must reach all the way through.'],
     ['Ca²⁺ is pumped out using ATP. What is this?', 'Primary active transport', ['Facilitated diffusion', 'Secondary active transport'], 'Energy is spent directly.'],
+    ['Classify: O₂ entering a cell.', 'Simple diffusion', ['Facilitated diffusion', 'Primary active transport'], 'Small and nonpolar: straight through the lipids.'],
+    ['Classify: glucose entering down its gradient through a transporter.', 'Facilitated diffusion', ['Simple diffusion', 'Secondary active transport'], 'Downhill, with a protein, no energy.'],
     ['Water moving through an aquaporin is…', 'Facilitated diffusion', ['Active transport', 'Endocytosis'], 'Downhill through a channel. It is also osmosis.'],
     ['What makes a symporter different from an antiporter?', 'A symporter moves both the same way', ['A symporter uses ATP', 'An antiporter is a channel'], 'Sym = together.'],
     ['Both are cotransporters. A cell holds sucrose 50× higher inside using one. Is this active transport?', 'Yes, sucrose moves against its gradient', ['No, the symporter uses no ATP', 'No, sucrose is a sugar'], 'Uphill is what makes it active.'],

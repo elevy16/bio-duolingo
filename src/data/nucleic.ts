@@ -74,7 +74,7 @@ export const nucleic = makeNode({
       steps: [
         {
           title: 'Three copies',
-          text: 'Replication copies DNA into DNA. Transcription copies a stretch of DNA into RNA. Translation reads RNA to build a protein. DNA → RNA → protein. DNA holds the instructions for about 30,000 kinds of protein.',
+          text: 'Replication copies DNA into DNA. Its four steps: the strands separate, each serves as a template, free nucleotides pair with it, and they are joined into a new strand. Transcription copies a stretch of DNA into RNA. Translation reads RNA to build a protein. DNA → RNA → protein. DNA holds the instructions for about 30,000 kinds of protein.',
           diagram: 'flow',
         },
       ],

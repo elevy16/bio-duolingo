@@ -10,6 +10,10 @@ export const genes = makeNode({
     ['Allele', 'One version of a gene'],
     ['Dominant', 'The version that shows even with only one copy'],
     ['Recessive', 'The version hidden unless both copies match it'],
+    ['Genotype', 'The alleles an individual has, such as Pp'],
+    ['Phenotype', 'The trait you can see, such as purple'],
+    ['Homozygous', 'Two matching alleles, PP or pp'],
+    ['Heterozygous', 'Two different alleles, Pp'],
     ['Fertilization', 'Sperm and egg fusing, giving two copies again'],
     ['F1', 'The first generation of offspring'],
     ['F2', 'The second generation of offspring'],
@@ -58,6 +62,11 @@ export const genes = makeNode({
           text: 'A dominant allele (P, purple) hides a recessive one (p, white), so white shows only as pp. Each sperm or egg gets just 1 copy, and fertilization makes 2 again. A Punnett square shows the combinations.',
           diagram: 'punnett',
           example: 'Your hook, four Ts: Two, Types, Top, Take one.',
+        },
+        {
+          title: 'Four words for it',
+          text: 'Genotype is the alleles you have (Pp). Phenotype is what shows (purple). Homozygous means two matching alleles (PP or pp); heterozygous means two different ones (Pp).',
+          diagram: 'punnett',
         },
       ],
       ask: 'State Mendel’s rules.',
@@ -127,6 +136,7 @@ export const genes = makeNode({
   predict: [
     ['Cross Pp × Pp. What fraction are white?', '1/4', ['1/2', '3/4'], 'Only pp is white.'],
     ['Cross Pp × pp. What fraction are purple?', '1/2', ['All', '1/4'], 'Offspring are half Pp and half pp.'],
+    ['Cross Pp × Pp. What fraction carry at least one p?', '3/4', ['1/4', '1/2'], 'Pp, Pp and pp carry a p. Only PP does not.'],
     ['Cross PP × pp. What is the F1?', 'All purple', ['Half white', 'All white'], 'Every child is Pp.'],
   ],
   spot: [
@@ -135,6 +145,10 @@ export const genes = makeNode({
     ['Chromosomes are made only of DNA.', 'Proteins were the favorite.', 'Meiosis makes sperm and eggs.', 'They contain DNA and proteins.'],
   ],
   quiz: [
+    ['A purple flower is Pp. What is its genotype?', 'Pp', ['Purple', 'White'], 'Genotype is the alleles.'],
+    ['A purple flower is Pp. What is its phenotype?', 'Purple', ['Pp', 'pp'], 'Phenotype is what you see.'],
+    ['Which plant is heterozygous?', 'Pp', ['PP', 'pp'], 'Hetero means different.'],
+    ['Which pair is homozygous?', 'PP and pp', ['Pp only', 'PP and Pp'], 'Homo means the same.'],
     ['What is an allele?', 'A version of a gene', ['A kind of enzyme', 'A whole chromosome'], 'P and p are alleles.'],
     ['What did a mutation in one gene affect, in the 1941 work?', 'One enzyme and one reaction', ['Every protein', 'Only flower color'], 'One gene–one enzyme.'],
     ['Why was DNA thought too dull to be genes?', 'It seemed to have equal amounts of four nucleotides', ['It was not in the nucleus', 'It was a protein'], 'The tetranucleotide model.'],

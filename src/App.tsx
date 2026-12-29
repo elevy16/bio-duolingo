@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Build, Cards, Label, Match, Order } from './components/Games'
 import { Learn } from './components/Learn'
+import { FromMemory } from './components/Recall'
 import { Icon, Plate } from './components/Plates'
 import { Questions } from './components/Questions'
 import { TeachBack } from './components/TeachBack'
-import { nodes } from './data'
-import { complete, load, parse, save, setFlag } from './progress'
-import type { Chunk } from './types'
+import { nodes, recallItems } from './data'
+import { complete, dayOf, isDue, isMastered, load, parse, remember, save, setFlag } from './progress'
+import type { Chunk, Recall } from './types'
 
 const kindName: Record<Chunk['kind'], string> = {
   mystery: 'Mystery', learn: 'Learn', match: 'Matching', cards: 'Flashcards', build: 'Build it',
-  label: 'Label it', order: 'Order', predict: 'Predict it', spot: 'Spot it', quiz: 'Practice', teach: 'Teach-back', case: 'Case file',
+  label: 'Label it', order: 'Order', predict: 'Predict it', spot: 'Spot it', quiz: 'Practice', teach: 'Teach-back', memory: 'No choices', case: 'Case file',
 }
 
 const stages = [
@@ -35,6 +36,11 @@ export default function App() {
   const countOf = (cs: Chunk[]) => cs.filter((c) => progress.done[c.id]).length
   const flagged = nodes.flatMap((n) => n.chunks).filter((c) => progress.flags[c.id])
   const next = chunks.find((c) => !progress.done[c.id])
+  const today = dayOf(new Date())
+  const due = recallItems.filter((r) => isDue(progress, r.id, today))
+  const met = recallItems.filter((r) => progress.mem[r.id]).length
+  const recall = (id: string, right: boolean) => setProgress((p) => remember(p, id, right, today))
+  const memoryOf = (cs: Chunk[]) => cs.flatMap((c) => (c.kind === 'memory' ? c.items : []))
 
   const finish = (c: Chunk) => (shaky: boolean) => {
     setProgress((p) => setFlag(complete(p, c.id), c.id, shaky))
@@ -64,6 +70,7 @@ export default function App() {
       case 'predict': return <Questions items={c.items} onDone={done} />
       case 'spot': return <Questions items={c.items} onDone={done} />
       case 'quiz': return <Questions items={c.items} askWhy onDone={done} />
+      case 'memory': return <FromMemory items={c.items} onAnswer={recall} onDone={done} />
       case 'case': return <><p className="link">{c.story}</p><Questions items={c.items} askWhy onDone={done} /></>
       case 'teach': return <TeachSet prompts={c.prompts} onDone={done} onNotYet={() => { flag(); toNode() }} />
     }
@@ -99,15 +106,16 @@ export default function App() {
             <h1>Contents</h1>
             {stages.map((st) => {
               const inStage = nodes.filter((n) => n.stage === st.stage)
+              const mastered = (cs: Chunk[]) => memoryOf(cs).filter((r) => isMastered(progress, r.id)).length
               return (
                 <section key={st.name}>
                   <h3 className={inStage.length ? 'rank' : 'rank dim'}>{st.name}{inStage.length ? '' : ' · later'}</h3>
                   {inStage.length > 0 && (
                     <div className="plates">
                       {inStage.map((n, i) => (
-                        <button key={n.id} className="plate" onClick={() => setView({ at: 'node', id: n.id })} aria-label={`${n.title}, ${countOf(n.chunks)} of ${n.chunks.length} done`}>
-                          <Plate name={n.plate} progress={countOf(n.chunks) / n.chunks.length} />
-                          <span><b>{n.title}</b><span className="small-text">Plate {i + 1} · {countOf(n.chunks)} of {n.chunks.length}</span></span>
+                        <button key={n.id} className="plate" onClick={() => setView({ at: 'node', id: n.id })} aria-label={`${n.title}, ${countOf(n.chunks)} of ${n.chunks.length} done, ${mastered(n.chunks)} of ${memoryOf(n.chunks).length} mastered`}>
+                          <Plate name={n.plate} progress={mastered(n.chunks) / memoryOf(n.chunks).length} />
+                          <span><b>{n.title}</b><span className="small-text">Plate {i + 1} · {countOf(n.chunks)} of {n.chunks.length} done · {mastered(n.chunks)} of {memoryOf(n.chunks).length} mastered</span></span>
                         </button>
                       ))}
                     </div>
@@ -136,8 +144,9 @@ export default function App() {
 
         {view.at === 'back' && (
           <>
-            <h1>Come back</h1>
-            {flagged.length ? flagged.map(row) : <p>Nothing waiting. Things you mark as shaky, or miss along the way, show up here.</p>}
+            <h1>Today</h1>
+            <Today due={due} met={met} onAnswer={recall} />
+            {flagged.length > 0 && <><div className="listhead"><h2>Marked shaky</h2></div>{flagged.map(row)}</>}
           </>
         )}
 
@@ -154,12 +163,23 @@ export default function App() {
 
       <nav>
         <button className={view.at === 'back' || view.at === 'more' ? '' : 'on'} onClick={() => setView({ at: 'path' })}><Icon name="path" /><span>Path</span></button>
-        <button className={view.at === 'back' ? 'on' : ''} onClick={() => setView({ at: 'back' })}><Icon name="back" /><span>Come back{flagged.length ? ` (${flagged.length})` : ''}</span></button>
+        <button className={view.at === 'back' ? 'on' : ''} onClick={() => setView({ at: 'back' })}><Icon name="back" /><span>Today{due.length ? ` (${due.length})` : ''}</span></button>
         <button className={view.at === 'more' ? 'on' : ''} onClick={() => setView({ at: 'more' })}><Icon name="more" /><span>More</span></button>
       </nav>
     </div>
   )
 }
+
+/** The questions due when you open the tab, mixed across topics. */
+function Today({ due, met, onAnswer }: { due: Recall[]; met: number; onAnswer: (id: string, right: boolean) => void }) {
+  const [items] = useState(() => shuffle(due))
+  const [finished, setFinished] = useState(false)
+  if (items.length && !finished) return <FromMemory items={items} onAnswer={onAnswer} onDone={() => setFinished(true)} />
+  if (finished) return <p>That is everything for today. They will come back on later days.</p>
+  return <p>{met ? 'Nothing due today. Come back tomorrow.' : 'Nothing here yet. Questions you answer in “From memory” come back here on later days.'}</p>
+}
+
+const shuffle = <T,>(xs: T[]) => xs.map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x)
 
 function TeachSet({ prompts, onDone, onNotYet }: { prompts: { q: string; model: string; points: string[] }[]; onDone: (shaky: boolean) => void; onNotYet: () => void }) {
   const [i, setI] = useState(0)

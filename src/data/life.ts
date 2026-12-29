@@ -58,7 +58,7 @@ export const life = makeNode({
       steps: [
         {
           title: 'Spontaneous generation',
-          text: 'Spontaneous generation is the idea that life can arise from nonliving matter: maggots from meat, mice from rags and rice. In 1668 Redi covered some jars of meat with cloth and left others open. Maggots appeared only where flies could get in.',
+          text: 'Spontaneous generation is the idea that life can arise from nonliving matter: maggots from meat, mice from rags and rice. Van Helmont’s “recipe” for mice (a dirty shirt and wheat) had no control, so mice could simply wander in. In 1668 Redi covered some jars of meat with cloth and left others open. Maggots appeared only where flies could get in.',
           diagram: 'redi',
         },
         {

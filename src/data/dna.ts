@@ -193,6 +193,7 @@ export const dna = makeNode({
     ['In Griffith’s fourth test, why did the mouse die?', 'Live R took up genes from dead S and made capsules', ['Dead S came back to life', 'R is deadly by itself'], 'Transformation.'],
     ['A sample is 30% A. How much G?', '20%', ['30%', '40%'], 'A+T = 60, leaving 40 to split.'],
     ['A sample is 15% G. How much T?', '35%', ['15%', '70%'], 'G+C = 30, leaving 70 to split.'],
+    ['Bacillus DNA is 20% A and 19% T. Does this break Chargaff’s rule?', 'No, the small gap is measurement error', ['Yes, A and T must differ', 'Yes, so it is not DNA'], 'Real measurements are a touch off; A still pairs with T.'],
     ['What did the blender do?', 'Shook the empty coats off the bacteria', ['Broke the DNA', 'Labeled the protein'], 'Then spinning separated them.'],
     ['Which is Occam’s razor?', 'Prefer the simplest explanation that fits', ['Repeat every test twice', 'Only trust new results'], 'One of the three rules.'],
     ['Why must a hypothesis be testable and results reproducible?', 'So others can check it and get the same answer', ['So it sounds official', 'So it never changes'], 'Natural laws do not change.'],

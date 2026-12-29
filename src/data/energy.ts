@@ -34,7 +34,7 @@ export const energy = makeNode({
       steps: [
         {
           title: 'Atoms balance',
-          text: 'Conservation of mass: atoms in = atoms out. In C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O there are 6 carbons, 12 hydrogens and 18 oxygens on each side.',
+          text: 'Conservation of mass: atoms in = atoms out. In C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O there are 6 carbons, 12 hydrogens and 18 oxygens on each side. To balance, change only the numbers in front, never the small ones inside a formula: N₂ + 3 H₂ → 2 NH₃.',
         },
         {
           title: 'Two laws',

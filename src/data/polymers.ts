@@ -96,7 +96,7 @@ export const polymers = makeNode({
       steps: [
         {
           title: 'The pantry',
-          text: 'Starch is how plants store glucose; glycogen is how animals do, mainly in liver and muscle. Both are chains of α-glucose, and glycogen is more branched.',
+          text: 'Starch is how plants store glucose; glycogen is how animals do, mainly in liver and muscle. Both are chains of α-glucose, and glycogen is more branched: more ends, so glucose comes off quickly.',
           diagram: 'storage',
         },
         {

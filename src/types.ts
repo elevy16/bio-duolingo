@@ -47,6 +47,9 @@ export interface Question extends Choice {
   why: string
 }
 
+/** A question answered with no choices. */
+export interface Recall { id: string; q: string; a: string }
+
 export interface Pair { term: string; meaning: string }
 
 export type Chunk =
@@ -61,6 +64,7 @@ export type Chunk =
   | { kind: 'spot'; id: string; title: string; items: Question[] }
   | { kind: 'quiz'; id: string; title: string; items: Question[] }
   | { kind: 'teach'; id: string; title: string; prompts: { q: string; model: string; points: string[] }[] }
+  | { kind: 'memory'; id: string; title: string; items: Recall[] }
   | { kind: 'case'; id: string; title: string; story: string; items: Question[] }
 
 export type PartId = 'glycerol' | 'saturated' | 'unsaturated' | 'phosphate' | 'sugar'

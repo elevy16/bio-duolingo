@@ -41,12 +41,12 @@ export const vesicles = makeNode({
         {
           title: 'Endo and exo',
           text: 'Endocytosis: outside to inside, by pinching off. Exocytosis: inside to outside, by fusing and releasing. Pinocytosis takes in small things (“cell drinking”); phagocytosis takes in large things (“cell eating”).',
-          example: 'Many proteins are needed to bend the membrane. Extra, beyond your slides: a well-known one is clathrin.',
+          example: 'Many proteins are needed to bend the membrane. The one to know is clathrin.',
         },
       ],
       ask: 'What are endocytosis and exocytosis, and how do pinocytosis and phagocytosis differ?',
-      model: 'Endocytosis pinches membrane inward to bring things in; exocytosis fuses a vesicle to push things out. Pinocytosis takes in fluid and small things, phagocytosis large particles.',
-      points: ['Endo: in, by pinching', 'Exo: out, by fusing', 'Pino: small', 'Phago: large'],
+      model: 'Endocytosis pinches membrane inward to bring things in; exocytosis fuses a vesicle to push things out. Pinocytosis takes in fluid and small things, phagocytosis large particles. Proteins such as clathrin help bend the membrane.',
+      points: ['Endo: in, by pinching', 'Exo: out, by fusing', 'Pino: small', 'Phago: large', 'Clathrin bends membrane'],
     },
     {
       id: 'rooms',
@@ -121,6 +121,7 @@ export const vesicles = makeNode({
     ['Only eukaryotes have ribosomes.', 'Bacteria have cytoplasm.', 'Eukaryotic DNA is linear.', 'Every cell makes proteins on ribosomes.'],
   ],
   quiz: [
+    ['Which protein helps bend the membrane into a vesicle?', 'Clathrin', ['Aquaporin', 'Collagen'], 'On your review sheet with vesicles and vacuoles.'],
     ['Which brings material into the cell?', 'Endocytosis', ['Exocytosis', 'The calcium pump'], 'Endo = inside.'],
     ['What is an organelle?', 'A membrane compartment with a special job', ['Any protein in the membrane', 'A small bacterium'], 'Organelles divide the work.'],
     ['Which two domains are prokaryotes?', 'Bacteria and Archaea', ['Bacteria and Eukarya', 'Archaea and fungi'], 'Eukarya have nuclei.'],
