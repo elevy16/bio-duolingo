@@ -1,0 +1,22 @@
+import { border } from './border'
+import { amino } from './amino'
+import { carbon } from './carbon'
+import { crossing } from './crossing'
+import { dna } from './dna'
+import { endo } from './endo'
+import { energy } from './energy'
+import { folding } from './folding'
+import { enzymes } from './enzymes'
+import { genes } from './genes'
+import { jobs } from './jobs'
+import { life } from './life'
+import { lipids } from './lipids'
+import { nucleic } from './nucleic'
+import { polymers } from './polymers'
+import { pumps } from './pumps'
+import { sugar } from './sugar'
+import { vesicles } from './vesicles'
+import { water } from './water'
+
+/** In path order within each stage. */
+export const nodes = [life, water, carbon, energy, enzymes, polymers, amino, folding, jobs, nucleic, lipids, border, crossing, pumps, vesicles, endo, sugar, genes, dna]
